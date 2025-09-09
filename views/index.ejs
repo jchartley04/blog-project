@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Makes the page responsive by scaling it to fit device screens -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Blog</title>
+    
+    <!-- External stylesheet: styles.css defines the layout, fonts, and button styles -->
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <!-- Container gives the page consistent margins and centers content -->
+    <div class="container">
+        <h1>My Blog</h1>
+
+        <!-- === NEW POST FORM SECTION === -->
+        <h2>Create a New Post</h2>
+        <!-- 
+          This form collects a new blog post from the user. 
+          When submitted, the browser sends the title and content
+          to the server at the /create endpoint using a POST request. 
+          The server will then process this data (e.g., save it to a database)
+          and reload the page so the new post appears below.
+        -->
+        <form action="/create" method="POST">
+            <div class="form-group">
+                <!-- "for" and "id" link the label and input for accessibility -->
+                <label for="title">Title:</label>
+                <!-- User types the title of the post here -->
+                <input type="text" id="title" name="title" required>
+            </div>
+            <div class="form-group">
+                <label for="content">Content:</label>
+                <!-- User types the body/content of the post here -->
+                <textarea id="content" name="content" required></textarea>
+            </div>
+            <!-- Submit button triggers the POST request -->
+            <button type="submit" class="universal-btn">Publish Post</button>
+        </form>
+
+        <hr> <!-- Visual separator -->
+
+        <!-- === DISPLAY ALL POSTS SECTION === -->
+        <h2>All Posts</h2>
+        <div class="posts-container">
+            <!-- 
+              EJS template code: 
+              The server passes an array of "posts" into this template.
+              forEach loops over every post object. 
+              Each post contains properties like post.id, post.title, post.content. 
+              For every post, the HTML inside is generated dynamically. 
+            -->
+            <% posts.forEach(post => { %>
+               <!-- Each post is wrapped in a link to its own page (/post/:id) -->
+               <a href="/post/<%= post.id %>" class="post-card-link">
+                    <div class="post">
+                        <!-- Insert the post title dynamically -->
+                        <h3><%= post.title %></h3>
+                        <!-- Insert the post content dynamically -->
+                        <p><%= post.content %></p>
+                    </div>
+                </a>
+
+                <!-- === POST ACTIONS (EDIT/DELETE) === -->
+                <div class="post-actions">
+                   <!-- 
+                     Edit button:
+                     Uses a GET request to /update/:id 
+                     This usually loads a pre-filled form with the post’s current content 
+                     so the user can make changes and re-save it.
+                   -->
+                   <form action="/update/<%= post.id %>" method="GET" style="display:inline;">
+                       <button type="submit" class="universal-btn">Edit</button>
+                   </form>
+                   <!-- 
+                     Delete button:
+                     Sends a POST request to /delete/:id. 
+                     The server handles removing the post from storage (database, memory, etc.).
+                     After deletion, the server typically refreshes the page so the post disappears. 
+                   -->
+                   <form action="/delete/<%= post.id %>" method="POST" style="display:inline;">
+                       <button type="submit" class="universal-btn">Delete</button>
+                   </form>
+               </div>
+            <% }); %>
+        </div>
+    </div>
+</body>
+</html>

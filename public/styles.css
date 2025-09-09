@@ -1,0 +1,118 @@
+    /* public/styles.css */
+
+    body {
+        font-family: sans-serif;
+        margin: 0;
+        padding: 20px;
+        background-color: #f0f2f5;
+        color: #333;
+    }
+
+    .container {
+        max-width: 800px;
+        margin: 0 auto;
+        background-color: #fff;
+        padding: 20px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    h1, h2 {
+        color: #007bff;
+    }
+
+    form {
+        margin-bottom: 20px;
+    }
+
+    .form-group {
+        margin-bottom: 10px;
+    }
+
+    .form-group label {
+        display: block;
+        font-weight: bold;
+    }
+
+    .form-group input, .form-group textarea {
+        width: 100%;
+        padding: 8px;
+        box-sizing: border-box;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+
+    .form-group textarea {
+        resize: vertical;
+        min-height: 100px;
+    }
+
+    button {
+        background-color: #007bff;
+        color: white;
+        padding: 10px 15px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background-color: #0056b3;
+    }
+
+    hr {
+        border: 0;
+        height: 1px;
+        background: #ccc;
+        margin: 20px 0;
+    }
+
+    .post {
+        border: 1px solid #eee;
+        padding: 15px;
+        margin-bottom: 15px;
+        border-radius: 8px;
+        background-color: #fafafa;
+    }
+
+    .post h3 {
+        margin-top: 0;
+    }
+
+
+
+    .universal-btn {
+        background-color: #007bff;
+        color: white; /* This will ensure the text is white */
+        padding: 10px 15px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+    .universal-btn:hover {
+        background-color: #0056b3;
+    }
+
+    .post-card-link {
+        text-decoration: none; /* Removes the underline */
+        color: inherit; /* Inherits text color from its parent, preventing the default blue link color */
+        display: block; /* Makes the link a block-level element so it fills the container */
+    }
+
+    .post-card-link:hover .post {
+        box-shadow: 0 0 15px rgba(0, 0, 0, 0.2); /* A nice hover effect to show it's clickable */
+        transform: translateY(-5px);
+    }   
+
+    .post-card-link .post {
+        transition: all 0.2s ease-in-out; /* Adds a smooth transition for the hover effect */
+    }
+
+    .post {
+        border: 1px solid #eee;
+        padding: 15px;
+        margin-bottom: 20px; /* This is the key change */
+        margin-top: 20px; /* This is the key change */
+        border-radius: 8px;
+        background-color: #fafafa;
+    }

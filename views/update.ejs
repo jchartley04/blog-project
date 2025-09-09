@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- meta tag that makes the page responsive by scaling it based on device width -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Post</title>
+    <!-- Link to external CSS file located in the "public" directory -->
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Page heading -->
+        <h1>Edit Post</h1>
+
+        <!-- Form to update an existing post -->
+        <!-- action="/update" - > tells the form to send data to the /update route on the server -->
+        <!-- method="POST" -> means the form will submit data securely in the request body -->
+        <form action="/update" method="POST">
+            
+            <!-- Hidden input field to store the post ID -->
+            <!-- <%= post.id %> is EJS syntax that injects the ID of the post being edited -->
+            <input type="hidden" name="id" value="<%= post.id %>">
+            
+            <!-- Title input field -->
+            <div class="form-group">
+                <label for="title">Title:</label>
+                <!-- Pre-fills the input with the existing post title using EJS -->
+                <input type="text" id="title" name="title" value="<%= post.title %>" required>
+            </div>
+
+            <!-- Content textarea field -->
+            <div class="form-group">
+                <label for="content">Content:</label>
+                <!-- Pre-fills the textarea with the existing post content using EJS -->
+                <textarea id="content" name="content" required><%= post.content %></textarea>
+            </div>
+
+            <!-- Submit button -->
+            <!-- When clicked, this sends the form data to the server to update the post -->
+            <button type="submit" class="universal-btn">Update Post</button>
+        </form>
+    </div>
+</body>
+</html>
