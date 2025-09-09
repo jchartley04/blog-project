@@ -2,7 +2,7 @@ import express from "express";
 import bodyParser from "body-parser"
 
 const app = express(); 
-const port = 3000; 
+const port = process.env.PORT || 3000;
 
 //Middleware to serve static files from the 'public' directory 
 //Tells express server to serve static files from the public directory 
